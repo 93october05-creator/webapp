@@ -4,176 +4,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MORROW - 소비 기록</title>
+    <title>돈로그 - 나의 가계부</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
 
-        <!-- 헤더 -->
-        <header class="header">
-            <div class="logo">MORROW</div>
-            <p class="subtitle">Spend with intention.</p>
-        </header>
+        <!-- 로그인 전 화면 -->
+        <section id="auth-section" class="auth-section">
+            <header>
+                <h1>돈로그</h1>
+                <p>나의 수입과 지출을 기록해 보세요.</p>
+            </header>
 
-        <!-- 메인 -->
-        <main class="main">
+            <div class="auth-card">
+                <h2 id="auth-title">로그인</h2>
 
-            <!-- 입력 화면 -->
-            <div class="form-container">
-
-                <div class="title-area">
-                    <h1>소비 기록</h1>
-                    <p>오늘의 소비를 기록해 보세요.</p>
+                <div class="input-group">
+                    <label for="auth-email">이메일</label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        placeholder="이메일을 입력하세요"
+                    >
                 </div>
 
-                <form id="expense-form">
+                <div class="input-group">
+                    <label for="auth-password">비밀번호</label>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        placeholder="비밀번호를 입력하세요"
+                    >
+                </div>
 
-                    <!-- 날짜 -->
-                    <div class="form-group">
+                <button id="auth-button" class="add-button">
+                    로그인
+                </button>
+
+                <p class="auth-switch">
+                    <span id="auth-switch-text">아직 회원이 아니신가요?</span>
+                    <button id="auth-switch-button">회원가입</button>
+                </p>
+
+                <p id="auth-message" class="auth-message"></p>
+            </div>
+        </section>
+
+
+        <!-- 로그인 후 가계부 화면 -->
+        <section id="app-section" style="display: none;">
+
+            
+<header class="app-header">
+    <div>
+        <h1>돈로그</h1>
+        <p>나의 수입과 지출을 기록해 보세요.</p>
+    </div>
+
+    <div class="header-actions">
+        <p id="user-email" class="user-email"></p>
+        <button id="logout-button" class="logout-button">
+            로그아웃
+        </button>
+    </div>
+</header>
+
+
+
+            <!-- 내역 입력 영역 -->
+            <section class="input-section">
+                <h2>내역 입력</h2>
+
+                <div class="input-grid">
+                    <div class="input-group">
                         <label for="date">날짜</label>
-                        <input type="date" id="date" name="date" required>
+                        <input type="date" id="date">
                     </div>
 
-                    <!-- 구분 -->
-                    <div class="form-group">
-                        <label>구분</label>
-
-                        <div class="type-buttons">
-                            <label class="type-option">
-                                <input type="radio" name="type" value="expense" checked>
-                                <span>지출</span>
-                            </label>
-
-                            <label class="type-option">
-                                <input type="radio" name="type" value="income">
-                                <span>수입</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 카테고리 -->
-                    <div class="form-group">
-                        <label for="category">카테고리</label>
-
-                        <select id="category" name="category" required>
-                            <option value="" disabled selected>카테고리를 선택하세요</option>
-                            <option value="식비">식비</option>
-                            <option value="카페">카페</option>
-                            <option value="교통">교통</option>
-                            <option value="쇼핑">쇼핑</option>
-                            <option value="생활">생활</option>
-                            <option value="문화">문화</option>
-                            <option value="의료">의료</option>
-                            <option value="주거">주거</option>
-                            <option value="통신">통신</option>
-                            <option value="기타">기타</option>
+                    <div class="input-group">
+                        <label for="type">구분</label>
+                        <select id="type">
+                            <option value="수입">수입</option>
+                            <option value="지출" selected>지출</option>
                         </select>
                     </div>
 
-                    <!-- 금액 -->
-                    <div class="form-group">
+                    <div class="input-group">
+                        <label for="category">카테고리</label>
+                        <select id="category"></select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="content">내용</label>
+                        <input type="text" id="content" placeholder="예: 점심 식사">
+                    </div>
+
+                    <div class="input-group">
                         <label for="amount">금액</label>
+                        <input type="number" id="amount" placeholder="금액 입력" min="1">
+                    </div>
+                </div>
 
-                        <div class="amount-input">
-                            <input
-                                type="number"
-                                id="amount"
-                                name="amount"
-                                placeholder="금액을 입력하세요"
-                                min="1"
-                                required
-                            >
-                            <span>원</span>
-                        </div>
+                <button id="add-button" class="add-button">추가</button>
+            </section>
+
+
+            <!-- 수입 / 지출 / 잔액 요약 -->
+            <section class="summary-section">
+                <h2>내 돈 현황</h2>
+
+                <div class="summary-container">
+                    <div class="summary-card">
+                        <p>총수입</p>
+                        <strong id="total-income">0원</strong>
                     </div>
 
-                    <!-- 내용 -->
-                    <div class="form-group">
-                        <label for="memo">내용</label>
-
-                        <input
-                            type="text"
-                            id="memo"
-                            name="memo"
-                            placeholder="내용을 입력하세요"
-                        >
+                    <div class="summary-card">
+                        <p>총지출</p>
+                        <strong id="total-expense">0원</strong>
                     </div>
 
-                    <!-- 추가 버튼 -->
-                    <button type="submit" class="add-button">
-                        추가
-                    </button>
+                    <div class="summary-card balance-card">
+                        <p>잔액</p>
+                        <strong id="total-balance">0원</strong>
+                    </div>
+                </div>
+            </section>
 
-                </form>
 
+            <!-- 잔액 경고 메시지 -->
+            <div id="balance-warning" class="balance-warning" style="display: none;">
+                ⚠️ 지출이 수입보다 많아요
             </div>
-			<!-- 내돈 현황 -->
-<div class="money-container">
 
-    <div class="money-title">
-        <h2>내돈 현황</h2>
-    </div>
-
-    <div class="summary-container">
-
-        <div class="summary-card income-summary">
-            <span class="summary-label">총 수입</span>
-            <span id="total-income">0원</span>
-        </div>
-
-        <div class="summary-card expense-summary">
-            <span class="summary-label">총 지출</span>
-            <span id="total-expense">0원</span>
-        </div>
-
-        <div class="summary-card balance-summary">
-            <span class="summary-label">잔액</span>
-            <span id="total-balance">0원</span>
-        </div>
-
-    </div>
-
-</div>
 
             <!-- 내역 목록 -->
-            <div class="list-container">
+            <section class="list-section">
+                <h2>내역 목록</h2>
 
-                <div class="list-title">
-                    <h2>내역</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>날짜</th>
+                                <th>구분</th>
+                                <th>카테고리</th>
+                                <th>내용</th>
+                                <th>금액</th>
+                                <th>삭제</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list"></tbody>
+                    </table>
                 </div>
 
-                <div id="expense-list">
-
-                    <div class="empty-message">
-                        아직 내용이 없습니다
-                    </div>
-
+                <!-- 내역 건수 -->
+                <div id="transaction-count" class="transaction-count">
+                    내역 총 0건 - 수입 0건, 지출 0건
                 </div>
-				
-				
 
-            </div>
-			<div class="list-footer">
-    <div id="entry-count">
-        내역 총 0건 - 수입 0건 - 지출 0건
-    </div>
+                <!-- 전체 삭제 -->
+                <div class="delete-all-container">
+                    <button id="delete-all-button" class="delete-all-button">
+                        전체 삭제
+                    </button>
+                </div>
+            </section>
 
-    <button id="delete-all-btn" type="button">
-        전체 삭제
-    </button>
-</div>
-
-        </main>
-
-        <!-- 푸터 -->
-        <footer class="footer">
-            MORROW © 2026
-        </footer>
+        </section>
 
     </div>
 
+
+    <!-- Supabase 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 돈로그 JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
